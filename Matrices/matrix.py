@@ -132,22 +132,15 @@ def determinant(mat: Matrix):
     if not (mat).__class__.__name__ == "Matrix": return None
     if not mat.is_quadratic(): return None
 
-    # Find if Matrix is singular
-
-    # Find if Matrix is individual
-
-
-    # Elementary transformations
-
-    # Find first non 0 element
-
     sign = 1
-    def swap_sign():
+    def swap_sign(sign):
         sign *= (-1)
+
+    determ = 1
 
     i = 0
     for i in range(mat.size('m')):
-        swap_sign = False
+        # swap_sign = False
         decision = None
         decision_row = None
         for j in range(i, mat.size('n')):
@@ -158,11 +151,16 @@ def determinant(mat: Matrix):
 
         # Swap rows
 
+        # Here matrix determinant can not be counted
+        if decision_row == None:
+            determ = 0
+            break
+
         if i == decision_row:
             pass
         else:
             mat.value[i], mat.value[decision_row] = mat.value[decision_row], mat.value[i]
-            swap_sign()
+            swap_sign(sign)
 
         # 0 elements below
 
@@ -172,7 +170,7 @@ def determinant(mat: Matrix):
                 mat.value[j][k] -= multiplyer * mat.value[i][k]
 
 
-    determ = 1
+    
     for i in range(mat.size('n')):
         determ *= mat.value[i][i]
 
@@ -204,7 +202,21 @@ def determinant(mat: Matrix):
 # A = Matrix([[2, 3, 3], [1, -2, -2], [7, 0, 9]])
 # Problmatic
 
-A = Matrix([[2, 3, 1], [1, 2, 4], [2, -2, 1]])
+# A = Matrix([[2, 3, 1], [1, 2, 4], [2, -2, 1]])
+
+macierz = [
+    [2, 0],
+    [4, 0]
+]
+
+A = Matrix(macierz)
+print(A)
+print(A.is_singular())
+print(A.is_quadratic())
+print(transpode(A))
+print(adjoin(A))
+print(determinant(A))
+
 
 # print(A)
 # print(transpode(A))
@@ -216,4 +228,3 @@ A = Matrix([[2, 3, 1], [1, 2, 4], [2, -2, 1]])
 # A.value[0], A.value[1] = A.value[1], A.value[0]
 # print(A)
  
-print(determinant(A))
